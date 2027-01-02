@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%230b1828%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%225%22%20fill%3D%22%2338bdf8%22/%3E%3C/svg%3E">
-<title>BTW BeTrueWeather Castel Volturno · Belardo_v9.9 stable round40</title>
+<title>BTW BeTrueWeather Castel Volturno · Belardo_v9.9 stable round44</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 body{background:#060d18;color:#b8cfe0;font-family:'IBM Plex Mono','Courier New',monospace;padding:14px 12px;min-height:100vh;}
@@ -187,7 +187,7 @@ body{background:#060d18;color:#b8cfe0;font-family:'IBM Plex Mono','Courier New',
   <button class="tab-btn" onclick="switchTab('ext')">⚡ EVENTI ESTREMI 48H</button>
   <button class="tab-btn" onclick="switchTab('indnow')">📊 DRIVER PREVISIONE</button>
   <button class="tab-btn" onclick="switchTab('indext')">📊 DRIVER 48H</button>
-  <button class="tab-btn" onclick="switchTab('cross')">🔀 CALCOLO INCROCIATO</button>
+  <button class="tab-btn" onclick="switchTab('cross')">🔀 BTW INCROCIATO</button>
 </div>
 
 <!-- ════════════════════════════════════════════════════════════════
@@ -498,7 +498,7 @@ body{background:#060d18;color:#b8cfe0;font-family:'IBM Plex Mono','Courier New',
   <pre class="pre-bf" id="devLogText">—</pre>
 </div>
 
-<div class="footer" id="footer">OPEN-METEO best_match · SST Marine API · GloFAS Flood API · CAMS · BTW BeTrueWeather Castel Volturno · Belardo_v9.9 stable round40</div>
+<div class="footer" id="footer">OPEN-METEO best_match · SST Marine API · GloFAS Flood API · CAMS · BTW BeTrueWeather Castel Volturno · Belardo_v9.9 stable round44</div>
 
 </div>
 <script>
@@ -603,7 +603,7 @@ body{background:#060d18;color:#b8cfe0;font-family:'IBM Plex Mono','Courier New',
 // ripartono dopo la promozione; da r50 (12/08) a r80 (12/09/2026) i round sono
 // di nuovo globali e progressivi. L'etichetta corrente segue l'ultimo round
 // globale applicato (r81 = caricamento fonti in parallelo). Aggiornare QUI, nel <title> statico e nel footer.
-const APP_VERSION='Belardo_v9.9 stable round40';
+const APP_VERSION='Belardo_v9.9 stable round44';
 // 20/11/2026 (operatore): promossa la 9.9 a STABLE (la numerazione dei round riparte da 1, come alla promozione a beta4).
 // Nome del motore (algoritmo + orologi Worker/pipeline): BTW — BeTrueWeather Castel Volturno. Belardo resta il pannello.
 const MACHINE_NAME='BTW BeTrueWeather Castel Volturno';
@@ -644,24 +644,24 @@ async function loadHistory(){
     const _IT_FEN={wind:'Vento',rain:'Pioggia',thunderstorm:'Temporali','high temperature':'Caldo','low temperature':'Freddo','coastal event':'Mareggiata',flood:'Piena',flooding:'Piena',fog:'Nebbia','snow/ice':'Neve/ghiaccio',snow:'Neve',forest:'Incendi boschivi',avalanche:'Valanghe'};
     const _IT_COL={yellow:'giallo',orange:'arancione',red:'rosso',green:'verde'};
     const _IT_SEV={minor:'lieve',moderate:'moderata',severe:'severa',extreme:'estrema'};
-    const itLb=lb=>{const m=String(lb||'').match(/^\s*(Yellow|Orange|Red|Green)\s+(.+?)\s+Warning(?:\s*[–-]\s*(\w+))?\s*$/i);if(!m)return String(lb||'');
+    const itLb=lb=>{const m=String(lb||'').match(/^\s*(Yellow|Orange|Red|Green)\s+(.+?)\s+Warning(?:\s*[–—-]\s*(\w+))?\s*$/i);if(!m)return String(lb||'');
       const fen=_IT_FEN[m[2].toLowerCase()]||m[2];return `Avviso ${_IT_COL[m[1].toLowerCase()]||m[1].toLowerCase()} · ${fen}${m[3]?' · severità '+(_IT_SEV[m[3].toLowerCase()]||m[3].toLowerCase()):''}`;};
     const FEN={vento:'Vento',pioggia:'Pioggia',alluvione:'Piena del Volturno',caldo:'Caldo',freddo:'Freddo'};
     const lvName=(calc,lv)=>calc?(BTW_STYLE[lv]?.name||lv):({giallo:'GIALLO',arancio:'ARANCIONE',rosso:'ROSSO',verde:'VERDE'}[lv]||lv);
     const icn=(calc,lv,hz)=>calc?calcIcon(hz,lv):({giallo:'🟡',arancio:'🟠',rosso:'🔴'}[lv]||'⚪');
-    const statoOf=a=>a.st==='chiusa'?(a.vd||'n/d'):(a.vs==='in corso'?`in corso${a.vd?' (finora: '+a.vd+')':''}`:'ancora aperta');
-    const item=a=>{const calc=a.k==='calc',lv=a.li||a.lv;
-      return `<div style="border-top:1px solid #8884;padding:8px 0"><div><b>${icn(calc,lv,a.hz)} ${_esc(calc?'BTW':'ENTE')} · ${_esc(FEN[a.hz]||a.hz)} ${_esc(lvName(calc,lv))}</b></div>`+
-        `<div style="opacity:.85">${_esc(calc?(a.lb||''):itLb(a.lb))}</div>`+
-        `<div>dal ${fm(a.vf||a.f)} al ${fm(a.vt)}</div><div>Esito: <b>${_esc(statoOf(a))}</b></div></div>`;};
+    const statoOf=a=>a.st==='chiusa'?(a.vd||'n/d'):(a.vs==='in corso'?`in corso${a.vd?' (finora: '+a.vd+')':''}`:`ancora aperta${a.vd?' (finora: '+a.vd+')':''}`);
+    const row=a=>{const calc=a.k==='calc',lv=a.li||a.lv;
+      return `<tr style="border-top:1px solid #8884;vertical-align:top"><td style="padding:6px 6px 6px 0">${icn(calc,lv,a.hz)} ${_esc(calc?'BTW':'ENTE')}</td><td style="padding:6px">${_esc(a.hz)} ${_esc(lvName(calc,lv))}</td><td style="padding:6px">${_esc(calc?(a.lb||''):itLb(a.lb))}</td><td style="padding:6px">${fm(a.vf||a.f)} → ${fm(a.vt)}</td><td style="padding:6px 0 6px 6px"><b>${_esc(statoOf(a))}</b></td></tr>`;};
+    const tbl=list=>`<table style="width:100%;border-collapse:collapse">${list.map(row).join('')}</table>`;
     const summ=list=>{const c={non:0,come:0,piu:0,meno:0,altro:0};list.forEach(a=>{const v=String(a.st==='chiusa'?(a.vd||''):'').toLowerCase();
       if(/non realizzata/.test(v))c.non++;else if(/come predetta/.test(v))c.come++;else if(/più severa/.test(v))c.piu++;else if(/meno severa/.test(v))c.meno++;else c.altro++;});
       return `${list.length} · realizzate come previste ${c.come} · più severe del previsto ${c.piu} · meno severe ${c.meno} · non realizzate ${c.non} · aperte o non valutabili ${c.altro}`;};
-    h+=`<b>Allerte registrate (${al.length})</b><br>`;
+    const _tot=Number.isFinite(j.alertsTotal)?j.alertsTotal:al.length; // round44: totale reale dichiarato dal Worker (senza tetto a 60)
+    h+=`<b>Allerte registrate (${_tot})</b>${_tot>al.length?` — mostrate le ${al.length} più recenti`:''}<br>`;
     if(al.length){
       h+=`<div style="margin:6px 0">BTW: ${summ(al.filter(a=>a.k==='calc'))}<br>ENTE: ${summ(al.filter(a=>a.k==='inst'))}</div>`;
-      h+=al.slice(0,30).map(item).join('');
-      if(al.length>30)h+=`<details><summary>Mostra le altre ${al.length-30}</summary>${al.slice(30).map(item).join('')}</details>`;
+      h+=tbl(al.slice(0,30));
+      if(al.length>30)h+=`<details><summary>Mostra le altre ${al.length-30}</summary>${tbl(al.slice(30))}</details>`;
     }else h+='nessuna ancora.<br>';
     h+='<details style="margin-top:12px"><summary><b>Dettaglio tecnico: esiti per fenomeno, eventi osservati, affidabilità</b></summary>';
     // 2) statistiche chiuse
@@ -8714,7 +8714,8 @@ async function loadAll(){
       metarData.regional={};
       for(const r of METAR_REGIONAL)metarData.regional[r.id]=metMap[r.id]??null;
       {const nR=METAR_REGIONAL.filter(r=>metarData.regional[r.id]&&metarData.regional[r.id].ageMin!=null&&metarData.regional[r.id].ageMin<=CLOUD_OBS_STALE_MIN);
-       setSrc('metarreg',nR.length>0,`METAR regionali: ${nR.length}/${METAR_REGIONAL.length} freschi (${METAR_REGIONAL.map(r=>r.id+(nR.includes(r)?'✓':'✗')).join(' ')})`);}
+       // round42: stazioni minori con orari irregolari (verificato 02/01/2027: in 72 h LIRH 7 osservazioni, LIRL 13, LIRA 144) — «nessuna osservazione recente» non è un guasto della fonte
+       setSrc('metarreg',true,`METAR regionali (contesto; orari irregolari): ${nR.length}/${METAR_REGIONAL.length} recenti — ${METAR_REGIONAL.map(r=>{const m=metarData.regional[r.id];return r.id+(nR.includes(r)?` ✓ ${m.ageMin}min`:(m&&m.ageMin!=null?` — ultima ${m.ageMin}min fa (oltre limite)`:' — nessuna osservazione'));}).join(' · ')}`);}
       metarData.backup=null;
       {const lirmOk=!!p&&p.ageMin!=null&&p.ageMin<=CLOUD_OBS_STALE_MIN;
        const bk=metMap[METAR_BACKUP_ID];
